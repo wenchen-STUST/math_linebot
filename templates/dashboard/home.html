@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}首頁 - LINE Bot Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ total_conversations }}</h4>
+                        <p class="mb-0">總對話數</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-comments fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ total_answers }}</h4>
+                        <p class="mb-0">答案數量</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-database fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ open_bugs }}</h4>
+                        <p class="mb-0">待處理錯誤</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-bug fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>系統</h4>
+                        <p class="mb-0">運行正常</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-heartbeat fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-clock"></i> 最近對話</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_conversations %}
+                    {% for conv in recent_conversations %}
+                        <div class="border-bottom mb-3 pb-2">
+                            <div class="d-flex justify-content-between">
+                                <strong>{{ conv.user_profile.display_name }}</strong>
+                                <small class="text-muted">{{ conv.created_at|date:"m-d H:i" }}</small>
+                            </div>
+                            <p class="mb-1"><i class="fas fa-user"></i> {{ conv.message|truncatechars:50 }}</p>
+                            <p class="mb-0"><i class="fas fa-robot"></i> {{ conv.response|truncatechars:50 }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">暫無對話紀錄</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-tachometer-alt"></i> 快速操作</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'conversations' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-comments"></i> 查看所有對話
+                    </a>
+                    <a href="{% url 'manage_answers' %}" class="btn btn-outline-success">
+                        <i class="fas fa-database"></i> 管理答案庫
+                    </a>
+                    <a href="{% url 'bug_reports' %}" class="btn btn-outline-warning">
+                        <i class="fas fa-bug"></i> 處理錯誤回報
+                    </a>
+                    <a href="{% url 'uploaded_files' %}" class="btn btn-outline-info">
+                        <i class="fas fa-file"></i> 檢查上傳檔案
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
