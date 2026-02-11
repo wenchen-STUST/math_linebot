@@ -1,6 +1,6 @@
-# LINE Bot Clean Project
+# Math Line Bot Project
 
-一個現代化的 Django LINE Bot 專案，具備完整的 AI 功能和管理介面。
+一個現代化的數學 LINE Bot 專案，具備完整的 AI 功能和管理介面。
 
 ## 🚀 專案特色
 
@@ -14,7 +14,7 @@
 ## 📁 專案結構
 
 ```
-linebot_project_clean/
+math_linebot/
 ├── config/           # Django 設定
 ├── bot/              # LINE Bot 核心功能
 │   ├── services/     # AI 服務
